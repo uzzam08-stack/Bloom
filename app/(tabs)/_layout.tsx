@@ -1,33 +1,42 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { MaterialIcons } from '@expo/vector-icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs screenOptions={{ 
+      headerShown: true, 
+      tabBarActiveTintColor: '#ff9f7f',
+      tabBarInactiveTintColor: '#ccc',
+      tabBarStyle: { backgroundColor: '#fff', borderTopWidth: 0, elevation: 5 },
+      headerStyle: { backgroundColor: '#fff9f4' },
+      headerTitleStyle: { fontFamily: 'Baloo 2', color: '#333' }
+    }}>
       <Tabs.Screen
-        name="index"
+        name="roadmap"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Roadmap',
+          tabBarIcon: ({ color }) => <MaterialIcons name="map" size={28} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="emotions"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Emotions',
+          tabBarIcon: ({ color }) => <MaterialIcons name="mood" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="mirror"
+        options={{
+          title: 'Mirror Me',
+          tabBarIcon: ({ color }) => <MaterialIcons name="people" size={28} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="caregiver-settings"
+        options={{
+          title: 'Care Circle',
+          tabBarIcon: ({ color }) => <MaterialIcons name="favorite" size={28} color={color} />,
         }}
       />
     </Tabs>
